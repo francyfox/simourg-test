@@ -4,6 +4,13 @@ const route = useRoute();
 const navbar = [
   {
     id: useId(),
+    name: 'Home',
+    linkAttrs: {
+      to: '/'
+    }
+  },
+  {
+    id: useId(),
     name: 'Users',
     linkAttrs: {
       to: '/users'
@@ -16,8 +23,12 @@ const navbar = [
  <div class="app">
    <header>
      <div class="container">
-       <nav v-for="i in navbar" :key="i.id">
-         <NuxtLink v-bind="i.linkAttrs">
+       <nav class="navbar">
+         <NuxtLink v-for="i in navbar" :key="i.id"
+                   v-bind="i.linkAttrs"
+                   class="navbar__item"
+                   active-class="active"
+         >
            {{ i.name }}
          </NuxtLink>
        </nav>
@@ -27,8 +38,11 @@ const navbar = [
      <div class="container">
        <div class="main-slot">
          <h1 class="main-slot__name">{{ route.meta.title }}</h1>
-       </div>
 
+         <div class="main-slot__content">
+           <slot />
+         </div>
+       </div>
      </div>
    </main>
    <footer>
@@ -50,6 +64,19 @@ main {
 
   &__name {
     font-size: var(--text-2xl);
+  }
+}
+
+.navbar {
+  display: flex;
+  gap: 20px;
+  
+  &__item {
+    &.active {
+      pointer-events: none;
+      text-decoration: none;
+      color: rgb(var(--primary));
+    }
   }
 }
 </style>

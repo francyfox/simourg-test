@@ -1,21 +1,29 @@
-import { reactive } from 'vue'
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+import type { User } from '#server/utils/usersStore'
 
-export const useUsersStore = () => defineStore('users', () => {
-  const users = ref()
-  const query = reactive({
+export const useUsersStore = defineStore('users', () => {
+  const users = ref<User[]>([])
+  const loading = ref<boolean>(false)
+  const query = ref({
     page: 1,
     limit: 10,
     search: ''
   })
+  const total = ref<number>(0)
 
-  function getUsers() {
-    const response = useFetch('/api/users', {
+  async function getUsers() {
+    loading.value = true
+    const response = await $fetch('/api/users', {
       method: 'GET',
-      query
+      query: query.value
     })
 
-    const { data } = response
-    users.value = data
+    const { data } = response;
+    users.value = data;
+    total.value = response.pagination.total;
+
+    loading.value = false
 
     return response
   }
@@ -23,6 +31,8 @@ export const useUsersStore = () => defineStore('users', () => {
   return {
     users,
     query,
+    loading,
+    total,
     getUsers,
   }
 })

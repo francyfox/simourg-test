@@ -4,6 +4,6 @@ import '@fontsource-variable/roboto';
 
 <template>
   <NuxtLayout>
-    <NuxtPage />
+    <NuxtPage/>
   </NuxtLayout>
 </template>

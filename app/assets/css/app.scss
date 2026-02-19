@@ -6,6 +6,9 @@
   // font size
   --text-base: clamp(0.875rem, 0.75rem + 0.5556vw, 1.25rem);
   --text-2xl: clamp(1rem, 0.8333rem + 0.7407vw, 1.5rem);
+  // radius
+  --r-md: 8px;
+  // TODO: здесь можно сделать больше переменных (отступы и т.д). Цвета можно перевести в oklch на манер tailwind
 }
 
 html, body, #__nuxt, .app {
