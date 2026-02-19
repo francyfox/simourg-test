@@ -1,3 +1,4 @@
+import { format } from "date-fns";
 // Это можно убрать в пропс
 export const headers = [
   {
@@ -15,9 +16,15 @@ export const headers = [
   {
     id: 'registrationDate',
     label: 'Registration Date',
+    format: (v: string) => format(v, "yyyy-mm-dd HH:mm:ss"),
   },
   {
     id: 'status',
     label: 'Status',
+  },
+  {
+    id: 'edit',
+    label: 'Edit',
+    edit: true,
   }
 ]

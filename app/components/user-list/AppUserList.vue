@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UIButton from '~/components/ui/button/UIButton.vue'
 import type { UITableQuery } from '~/components/ui/table/ui-table.types'
 import AppUserListSearch from '~/components/user-list/AppUserListSearch.vue'
 import { headers as H } from '~/components/user-list/user-list.data'
@@ -10,7 +11,14 @@ const headers = computed(() => H)
 <template>
   <div class="user-list">
 
-    <AppUserListSearch />
+    <div class="user-list__actions">
+      <AppUserListSearch />
+
+      <UIButton type="button" variant="primary">
+        Add User
+      </UIButton>
+    </div>
+
     <Suspense>
       <UITable v-bind="{ data, headers }" />
 
@@ -32,5 +40,10 @@ const headers = computed(() => H)
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  &__actions {
+    display: flex;
+    gap: 20px;
+  }
 }
 </style>

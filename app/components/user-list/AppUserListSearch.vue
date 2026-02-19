@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import UIButton from '~/components/ui/button/UIButton.vue'
+
 const search = defineModel<string>('')
 
 // TODO: здесь можно сделать инпут c кучей пропсов в packages/ui
@@ -23,6 +25,7 @@ const search = defineModel<string>('')
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   max-width: 300px;
   height: 30px;
   background: rgba(var(--secondary), 20%);

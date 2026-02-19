@@ -1,7 +1,15 @@
 <script setup lang="ts">
-const { data, headers } = defineProps<{ data: User[], headers: { id: string, label: string }[] }>();
-function getBodyRowLabel(user: User, id: keyof User | unknown) {
-  if (typeof id !== 'string' || !user.hasOwnProperty(id)) return '';
+
+import type { UITableHeader } from '~/components/ui/table/ui-table.types'
+
+const { data, headers } = defineProps<{ data: User[], headers: UITableHeader[] }>();
+function getBodyRowLabel(user: User, header: UITableHeader) {
+  const { id, format } = header;
+  if (!user.hasOwnProperty(id)) return '';
+
+  const label = user[id as keyof User] || '';
+  if (format) return format(label.toString())
+  // если бы это был tanstack table здесь был бы h() render
   return user[id as keyof User] || '';
 }
 </script>
@@ -19,7 +27,16 @@ function getBodyRowLabel(user: User, id: keyof User | unknown) {
     <div class="ui-table__body">
       <div v-for="user in data" class="ui-table__body-item ui-table--row">
         <div v-for="i in headers" class="ellipsis">
-          {{ getBodyRowLabel(user, i.id) }}
+          <UIButton
+              v-if="i.edit"
+              type="button"
+              variant="primary"
+          >
+            <LucideEdit />
+          </UIButton>
+          <template v-else>
+            {{ getBodyRowLabel(user, i) }}
+          </template>
         </div>
       </div>
     </div>
@@ -39,7 +56,7 @@ function getBodyRowLabel(user: User, id: keyof User | unknown) {
   &--row {
     display: grid;
     padding: 5px 10px;
-    grid-template-columns: repeat(5, 1fr); //TODO: был бы реальный компонент это строка улетела бы в :style
+    grid-template-columns: 80px repeat(4, 1fr) 80px; //TODO: был бы реальный компонент это строка улетела бы в :style
     gap: 1rem;
   }
 
@@ -56,6 +73,11 @@ function getBodyRowLabel(user: User, id: keyof User | unknown) {
     &-item {
       background: rgba(var(--fg), 5%);
 
+      button svg {
+        width: 18px;
+        height: 18px;
+      }
+
       &:nth-child(2n) {
         background: rgba(var(--primary), 5%);
       }
@@ -68,6 +90,7 @@ function getBodyRowLabel(user: User, id: keyof User | unknown) {
 
   .ellipsis {
     text-overflow: ellipsis;
+    white-space: nowrap;
     overflow: hidden;
   }
 }
