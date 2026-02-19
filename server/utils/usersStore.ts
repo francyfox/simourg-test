@@ -1,15 +1,16 @@
 // server/utils/usersStore.ts
 import { faker } from '@faker-js/faker'
+import { z } from 'zod'
 
-export type User = {
-  id: number
-  fullName: string
-  email: string
-  registrationDate: string // ISO string
-  status: 'active' | 'blocked'
-}
+export const UserSchema = z.object({
+  id: z.number(),
+  fullName: z.string(),
+  email: z.string().regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Неверный формат почты'),
+  registrationDate: z.string(),
+  status: z.enum(['active', 'blocked'])
+})
 
-export const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export type User = z.infer<typeof UserSchema>
 
 let users: User[] = []
 
