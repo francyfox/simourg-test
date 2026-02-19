@@ -47,7 +47,7 @@ const navbar = [
    </main>
    <footer>
      <div class="container">
-       Github <a href="https://github.com/francyfox">link</a>
+       Github <a href="https://github.com/francyfox/simourg-test">link</a>
      </div>
    </footer>
  </div>
