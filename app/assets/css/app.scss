@@ -3,10 +3,52 @@
   --primary: 189, 147, 249; --secondary: 255, 121, 198;
   --success: 80, 250, 123; --error: 255, 85, 85;
   --warning: 255, 184, 108; --accent: 139, 233, 253;
+  // font size
+  --text-base: clamp(0.875rem, 0.75rem + 0.5556vw, 1.25rem);
+  --text-2xl: clamp(1rem, 0.8333rem + 0.7407vw, 1.5rem);
 }
 
-html {
+html, body, #__nuxt, .app {
+  height: 100%;
+}
+
+body {
   font-family: 'Roboto Variable', sans-serif;
   background: rgb(var(--bg));
   color: rgb(var(--fg));
+  font-size: var(--text-base);
 }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+header, footer {
+  background: rgba(var(--fg), 10%);
+}
+
+
+.container {
+  padding: 20px 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1440px;
+}
+
+footer {
+  display: flex;
+}
+
+a {
+  color: rgb(var(--secondary));
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+
+
+

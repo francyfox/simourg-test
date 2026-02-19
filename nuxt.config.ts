@@ -2,6 +2,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['~/assets/css/app.scss'],
+  css: ['@unocss/reset/eric-meyer.css','~/assets/css/app.scss'],
   modules: ['@pinia/nuxt'],
 })
