@@ -55,7 +55,6 @@ const navbar = [
 
 <style scoped lang="scss">
 main {
-  height: 100%;
 }
 .main-slot {
   display: flex;
