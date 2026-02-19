@@ -25,12 +25,16 @@ function getBodyRowLabel(user: User, header: UITableHeader) {
       </div>
     </div>
     <div class="ui-table__body">
+      <div v-if="data.length === 0" class="ui-table__body-item no-results">
+        No results found
+      </div>
       <div v-for="user in data" class="ui-table__body-item ui-table--row">
         <div v-for="i in headers" class="ellipsis">
           <UIButton
               v-if="i.edit"
               type="button"
               variant="primary"
+              @click="navigateTo(`/users/${String(user.id)}/edit`)"
           >
             <LucideEdit />
           </UIButton>
@@ -92,6 +96,10 @@ function getBodyRowLabel(user: User, header: UITableHeader) {
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+  }
+
+  .no-results {
+    padding: 10px;
   }
 }
 </style>

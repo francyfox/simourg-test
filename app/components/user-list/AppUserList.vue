@@ -12,9 +12,13 @@ const headers = computed(() => H)
   <div class="user-list">
 
     <div class="user-list__actions">
-      <AppUserListSearch />
+      <AppUserListSearch v-model="query.search" />
 
-      <UIButton type="button" variant="primary">
+      <UIButton
+          type="button"
+          variant="primary"
+          @click="navigateTo({ name: 'users-new' })"
+      >
         Add User
       </UIButton>
     </div>
@@ -29,6 +33,7 @@ const headers = computed(() => H)
 
     <UIPagination
         v-model="query.page"
+        @update:model-value=""
         :limit="query.limit"
         :total="total"
     />

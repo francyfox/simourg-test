@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import UIButton from '~/components/ui/button/UIButton.vue'
-
-const search = defineModel<string>('')
+const search = defineModel<string>()
 
 // TODO: здесь можно сделать инпут c кучей пропсов в packages/ui
 </script>
@@ -11,7 +9,7 @@ const search = defineModel<string>('')
     <LucideSearch class="ul-search__icon" />
 
     <input
-      v-model.trim="search"
+      v-model="search"
       placeholder="Search"
       class="ul-search__input"
     />

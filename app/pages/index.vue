@@ -6,7 +6,7 @@ definePageMeta({
 
 <template>
   <main>
-    Привет, а ваша таблица <NuxtLink>туть</NuxtLink>
+    Привет, а ваша таблица <NuxtLink to="/users">туть</NuxtLink>
   </main>
 </template>
 
