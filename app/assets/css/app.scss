@@ -1,0 +1,12 @@
+:root {
+  --bg: 40, 42, 54; --fg: 248, 248, 242;
+  --primary: 189, 147, 249; --secondary: 255, 121, 198;
+  --success: 80, 250, 123; --error: 255, 85, 85;
+  --warning: 255, 184, 108; --accent: 139, 233, 253;
+}
+
+html {
+  font-family: 'Roboto Variable', sans-serif;
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}

@@ -11,8 +11,13 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.3.0",
+    "@fontsource-variable/roboto": "^5.2.9",
+    "@pinia/nuxt": "0.11.3",
     "nuxt": "^4.3.1",
     "vue": "^3.5.28",
     "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "sass": "^1.97.3"
   }
 }
