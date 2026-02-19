@@ -45,5 +45,10 @@ const { type, disabled } = defineProps<{
       background: rgba(var(--secondary), 50%);
     }
   }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
 }
 </style>

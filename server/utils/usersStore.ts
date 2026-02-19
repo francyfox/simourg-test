@@ -4,8 +4,8 @@ import { z } from 'zod'
 
 export const UserSchema = z.object({
   id: z.number(),
-  fullName: z.string(),
-  email: z.string().regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Неверный формат почты'),
+  fullName: z.string().min(3),
+  email: z.string().regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Wrong email address'),
   registrationDate: z.string(),
   status: z.enum(['active', 'blocked'])
 })

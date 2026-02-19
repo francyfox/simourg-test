@@ -4,7 +4,7 @@ import type { UITableQuery } from '~/components/ui/table/ui-table.types'
 import AppUserListSearch from '~/components/user-list/AppUserListSearch.vue'
 import { headers as H } from '~/components/user-list/user-list.data'
 
-const { data, query, total } = defineProps<{ data: User[], query: UITableQuery, total: number }>();
+const { data, query, total, error } = defineProps<{ data: User[], query: UITableQuery, total: number, error: string }>();
 const headers = computed(() => H)
 </script>
 
@@ -24,7 +24,7 @@ const headers = computed(() => H)
     </div>
 
     <Suspense>
-      <UITable v-bind="{ data, headers }" />
+      <UITable v-bind="{ data, headers, error }" />
 
       <template #fallback>
         <UILoading />
@@ -33,7 +33,6 @@ const headers = computed(() => H)
 
     <UIPagination
         v-model="query.page"
-        @update:model-value=""
         :limit="query.limit"
         :total="total"
     />

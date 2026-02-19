@@ -8,7 +8,7 @@ definePageMeta({
 })
 
 const usersStore = useUsersStore()
-const { users, total, query } = storeToRefs(usersStore)
+const { users, total, query, error } = storeToRefs(usersStore)
 
 
 watchDebounced(query, async (v) => {
@@ -25,7 +25,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <AppUserList :data="users" v-bind="{ total, query }" />
+  <AppUserList
+      :data="users"
+      v-bind="{ total, query, error }"
+  />
 </template>
 
 <style scoped>

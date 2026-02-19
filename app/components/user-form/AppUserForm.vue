@@ -2,6 +2,22 @@
 import { UserSchema } from '#server/utils/usersStore'
 import { computed } from 'vue'
 
+export type UserEdit = Pick<User, 'fullName' | 'email' | 'status'>
+
+const { error, loading, isEdit } = defineProps<{
+  error: string,
+  loading: boolean,
+  isEdit?: boolean,
+}>();
+
+const form = defineModel<UserEdit>({
+  default: () => ({
+    fullName: '',
+    email: '',
+    status: 'active' as 'active' | 'blocked'
+  })
+})
+
 const emit = defineEmits<{
   (e: 'submit', user: { fullName: string; email: string; status: 'active' | 'blocked' }): void
   (e: 'cancel'): void
@@ -13,30 +29,21 @@ const initial = {
   status: 'active' as 'active' | 'blocked'
 }
 
-type UserEdit = Pick<User, 'fullName' | 'email' | 'status'>
-const form = defineModel<UserEdit>({
-  default: {
-    fullName: '',
-    email: '',
-    status: 'active' as 'active' | 'blocked'
-  }
-})
-
 const schema = UserSchema.pick({ fullName: true, email: true, status: true })
 
-const isDirty = computed(() => JSON.stringify(form) !== JSON.stringify(initial))
-const validation = computed(() => useValidate(form, schema))
+const isDirty = computed(() => JSON.stringify(form.value) !== JSON.stringify(initial))
+const isFieldDirty = (field: keyof typeof form) => form.value[field] !== initial[field];
+const validation = computed(() => useValidate(form.value, schema))
 const hasErrors = computed(() => !validation.value.success)
 
 const getFieldError = (field: keyof UserEdit) => {
-  if (!isDirty.value || !validation.value.error) return ''
+  if (!isDirty.value || !validation.value.error || !isFieldDirty(field)) return ''
   return validation.value.error.issues.find(i => i.path[0] === field)?.message || ''
 }
 
 const onSubmit = () => {
   if (!hasErrors.value) {
     emit('submit', form.value)
-   form.value = initial
   }
 }
 </script>
@@ -44,6 +51,7 @@ const onSubmit = () => {
 <template>
 <!--  TODO: тут уже сорян, мне надоело для тествого задания делать декомпазицию -->
   <form class="app-user-form" @submit.prevent="onSubmit">
+    <div v-if="error" class="app-user-form__error">{{ error }}</div>
     <div class="app-user-form__field">
       <label class="app-user-form__label" for="fullName">FullName</label>
       <input
@@ -92,8 +100,14 @@ const onSubmit = () => {
           variant="primary"
           :disabled="hasErrors"
       >
-        Create
+        <template v-if="isEdit">
+          Update
+        </template>
+        <template v-else>
+          Create
+        </template>
       </UIButton>
+      <UILoading v-if="loading" />
     </div>
   </form>
 </template>
@@ -130,6 +144,10 @@ const onSubmit = () => {
   font-size: 1rem;
   background: rgba(var(--fg), 10%);
   color: rgb(var(--fg));
+  
+  option {
+    background: rgb(var(--bg));
+  }
 
   &:focus {
     outline: none;
